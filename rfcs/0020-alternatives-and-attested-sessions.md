@@ -109,7 +109,7 @@ A **record shape** is a published set of fields and a key that a contract's kind
 
 | Field           | Type           | Key | Meaning                                                                                                                       |
 | --------------- | -------------- | --- | ----------------------------------------------------------------------------------------------------------------------------- |
-| `item`          | text           | yes | the work item, by a name that means it in every system: its content digest with its algorithm (an object id, `sha-256:` of a document version or of a request), or a URI under its system of record's authority. A name unique only within one system, such as a sequence number, is not an `item` |
+| `item`          | text           | yes | the work item, by a name that means it in every system: its content digest, spelled so that its algorithm is known (an object id, whose length gives it; `sha-256:` and the digest of a document version or a request), or a URI under its system of record's authority. A name unique only within one system, such as a sequence number, is not an `item` |
 | `signer`        | text           | yes | the digest of the key that signed the statement (section 4); the kind's `signedBy`                                            |
 | `session`       | text           |     | the harness's identifier of the session                                                                                       |
 | `harness`       | text           |     | the harness's name, as `session-key-1` names the harness a key is installed in                                                |
