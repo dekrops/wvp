@@ -1,0 +1,254 @@
+{
+  "contract": {
+    "evaluation": {
+      "cutoff": "cutoff",
+      "semantics": "kleene-1"
+    },
+    "evidence": {
+      "conflicts": "unknown",
+      "sources": {
+        "approval": [
+          "system"
+        ],
+        "change": [
+          "system"
+        ],
+        "item": [
+          "system"
+        ],
+        "session": [
+          "harness"
+        ],
+        "sessionKey": [
+          "registry"
+        ]
+      }
+    },
+    "identity": {
+      "id": "refusals",
+      "version": "1"
+    },
+    "inputs": {
+      "change": {
+        "type": "text"
+      },
+      "cutoff": {
+        "type": "time"
+      }
+    },
+    "kinds": {
+      "approval": {
+        "fields": {
+          "approver": {
+            "type": "text"
+          },
+          "change": {
+            "type": "text"
+          },
+          "id": {
+            "type": "text"
+          }
+        },
+        "key": [
+          "id"
+        ]
+      },
+      "change": {
+        "fields": {
+          "author": {
+            "type": "text"
+          },
+          "id": {
+            "type": "text"
+          }
+        },
+        "key": [
+          "id"
+        ]
+      },
+      "item": {
+        "fields": {
+          "change": {
+            "type": "text"
+          },
+          "class": {
+            "type": "text"
+          },
+          "id": {
+            "type": "text"
+          }
+        },
+        "key": [
+          "id"
+        ]
+      },
+      "session": {
+        "fields": {
+          "at": {
+            "type": "time"
+          },
+          "configuration": {
+            "type": "text"
+          },
+          "harness": {
+            "type": "text"
+          },
+          "item": {
+            "type": "text"
+          },
+          "model": {
+            "optional": true,
+            "type": "text"
+          },
+          "operator": {
+            "type": "text"
+          },
+          "session": {
+            "type": "text"
+          },
+          "signer": {
+            "type": "text"
+          }
+        },
+        "key": [
+          "item"
+        ],
+        "signedBy": "key"
+      },
+      "sessionKey": {
+        "fields": {
+          "custody": {
+            "type": "int"
+          },
+          "harness": {
+            "type": "text"
+          },
+          "key": {
+            "type": "text"
+          },
+          "operator": {
+            "type": "text"
+          }
+        },
+        "key": [
+          "key"
+        ]
+      }
+    },
+    "language": "work-contract-2",
+    "policy": {},
+    "requires": [
+      {
+        "id": "R",
+        "predicate": {
+          "forall": "i",
+          "holds": {
+            "or": [
+              {
+                "cmp": "ne",
+                "left": {
+                  "field": "change",
+                  "var": "i"
+                },
+                "right": {
+                  "input": "change"
+                }
+              },
+              {
+                "exists": "s",
+                "in": "session",
+                "where": {
+                  "and": [
+                    {
+                      "cmp": "eq",
+                      "left": {
+                        "field": "item",
+                        "var": "s"
+                      },
+                      "right": {
+                        "field": "id",
+                        "var": "i"
+                      }
+                    },
+                    {
+                      "exists": "k",
+                      "in": "sessionKey",
+                      "where": {
+                        "and": [
+                          {
+                            "cmp": "eq",
+                            "left": {
+                              "field": "key",
+                              "var": "k"
+                            },
+                            "right": {
+                              "field": "signer",
+                              "var": "s"
+                            }
+                          },
+                          {
+                            "cmp": "eq",
+                            "left": {
+                              "field": "operator",
+                              "var": "k"
+                            },
+                            "right": {
+                              "field": "operator",
+                              "var": "s"
+                            }
+                          },
+                          {
+                            "cmp": "ge",
+                            "left": {
+                              "field": "custody",
+                              "var": "k"
+                            },
+                            "right": {
+                              "lit": "1",
+                              "of": {
+                                "type": "int"
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "in": "item"
+        }
+      }
+    ]
+  },
+  "description": "signedBy names a field the kind doesn't declare.",
+  "environment": {
+    "complete": [
+      {
+        "asOf": "1767225600",
+        "kind": "change",
+        "source": "system"
+      }
+    ],
+    "facts": [
+      {
+        "fields": {
+          "author": "ana",
+          "id": "CH-1"
+        },
+        "id": "f01-change",
+        "kind": "change",
+        "source": "system"
+      }
+    ],
+    "inputs": {
+      "change": "CH-1",
+      "cutoff": "1767225600"
+    }
+  },
+  "expected": {
+    "refused": "CONTRACT_ILL_FORMED"
+  }
+}

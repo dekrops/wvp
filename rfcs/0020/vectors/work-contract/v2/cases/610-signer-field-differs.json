@@ -1,0 +1,509 @@
+{
+  "contract": {
+    "evaluation": {
+      "cutoff": "cutoff",
+      "semantics": "kleene-1"
+    },
+    "evidence": {
+      "conflicts": "unknown",
+      "sources": {
+        "approval": [
+          "system"
+        ],
+        "change": [
+          "system"
+        ],
+        "item": [
+          "system"
+        ],
+        "session": [
+          "harness"
+        ],
+        "sessionKey": [
+          "registry"
+        ]
+      }
+    },
+    "identity": {
+      "id": "approval-or-attested",
+      "version": "1"
+    },
+    "inputs": {
+      "change": {
+        "type": "text"
+      },
+      "cutoff": {
+        "type": "time"
+      }
+    },
+    "kinds": {
+      "approval": {
+        "fields": {
+          "approver": {
+            "type": "text"
+          },
+          "change": {
+            "type": "text"
+          },
+          "id": {
+            "type": "text"
+          }
+        },
+        "key": [
+          "id"
+        ]
+      },
+      "change": {
+        "fields": {
+          "author": {
+            "type": "text"
+          },
+          "id": {
+            "type": "text"
+          }
+        },
+        "key": [
+          "id"
+        ]
+      },
+      "item": {
+        "fields": {
+          "change": {
+            "type": "text"
+          },
+          "class": {
+            "type": "text"
+          },
+          "id": {
+            "type": "text"
+          }
+        },
+        "key": [
+          "id"
+        ]
+      },
+      "session": {
+        "fields": {
+          "at": {
+            "type": "time"
+          },
+          "configuration": {
+            "type": "text"
+          },
+          "harness": {
+            "type": "text"
+          },
+          "item": {
+            "type": "text"
+          },
+          "model": {
+            "optional": true,
+            "type": "text"
+          },
+          "operator": {
+            "type": "text"
+          },
+          "session": {
+            "type": "text"
+          },
+          "signer": {
+            "type": "text"
+          }
+        },
+        "key": [
+          "item"
+        ],
+        "signedBy": "signer"
+      },
+      "sessionKey": {
+        "fields": {
+          "custody": {
+            "type": "int"
+          },
+          "harness": {
+            "type": "text"
+          },
+          "key": {
+            "type": "text"
+          },
+          "operator": {
+            "type": "text"
+          }
+        },
+        "key": [
+          "key"
+        ]
+      }
+    },
+    "language": "work-contract-2",
+    "policy": {},
+    "requires": [
+      {
+        "alternatives": [
+          {
+            "id": "APPROVED",
+            "predicate": {
+              "exists": "c",
+              "in": "change",
+              "where": {
+                "and": [
+                  {
+                    "cmp": "eq",
+                    "left": {
+                      "field": "id",
+                      "var": "c"
+                    },
+                    "right": {
+                      "input": "change"
+                    }
+                  },
+                  {
+                    "exists": "a",
+                    "in": "approval",
+                    "where": {
+                      "and": [
+                        {
+                          "cmp": "eq",
+                          "left": {
+                            "field": "change",
+                            "var": "a"
+                          },
+                          "right": {
+                            "field": "id",
+                            "var": "c"
+                          }
+                        },
+                        {
+                          "cmp": "ne",
+                          "left": {
+                            "field": "approver",
+                            "var": "a"
+                          },
+                          "right": {
+                            "field": "author",
+                            "var": "c"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "ATTESTED",
+            "predicate": {
+              "and": [
+                {
+                  "forall": "i",
+                  "holds": {
+                    "or": [
+                      {
+                        "cmp": "ne",
+                        "left": {
+                          "field": "change",
+                          "var": "i"
+                        },
+                        "right": {
+                          "input": "change"
+                        }
+                      },
+                      {
+                        "cmp": "eq",
+                        "left": {
+                          "field": "class",
+                          "var": "i"
+                        },
+                        "right": {
+                          "lit": "routine",
+                          "of": {
+                            "type": "text"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "in": "item"
+                },
+                {
+                  "forall": "i",
+                  "holds": {
+                    "or": [
+                      {
+                        "cmp": "ne",
+                        "left": {
+                          "field": "change",
+                          "var": "i"
+                        },
+                        "right": {
+                          "input": "change"
+                        }
+                      },
+                      {
+                        "exists": "s",
+                        "in": "session",
+                        "where": {
+                          "and": [
+                            {
+                              "cmp": "eq",
+                              "left": {
+                                "field": "item",
+                                "var": "s"
+                              },
+                              "right": {
+                                "field": "id",
+                                "var": "i"
+                              }
+                            },
+                            {
+                              "exists": "k",
+                              "in": "sessionKey",
+                              "where": {
+                                "and": [
+                                  {
+                                    "cmp": "eq",
+                                    "left": {
+                                      "field": "key",
+                                      "var": "k"
+                                    },
+                                    "right": {
+                                      "field": "signer",
+                                      "var": "s"
+                                    }
+                                  },
+                                  {
+                                    "cmp": "eq",
+                                    "left": {
+                                      "field": "operator",
+                                      "var": "k"
+                                    },
+                                    "right": {
+                                      "field": "operator",
+                                      "var": "s"
+                                    }
+                                  },
+                                  {
+                                    "cmp": "ge",
+                                    "left": {
+                                      "field": "custody",
+                                      "var": "k"
+                                    },
+                                    "right": {
+                                      "lit": "1",
+                                      "of": {
+                                        "type": "int"
+                                      }
+                                    }
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  "in": "item"
+                },
+                {
+                  "forall": "i",
+                  "holds": {
+                    "or": [
+                      {
+                        "cmp": "ne",
+                        "left": {
+                          "field": "change",
+                          "var": "i"
+                        },
+                        "right": {
+                          "input": "change"
+                        }
+                      },
+                      {
+                        "exists": "s",
+                        "in": "session",
+                        "where": {
+                          "and": [
+                            {
+                              "cmp": "eq",
+                              "left": {
+                                "field": "item",
+                                "var": "s"
+                              },
+                              "right": {
+                                "field": "id",
+                                "var": "i"
+                              }
+                            },
+                            {
+                              "exists": "c",
+                              "in": "change",
+                              "where": {
+                                "and": [
+                                  {
+                                    "cmp": "eq",
+                                    "left": {
+                                      "field": "id",
+                                      "var": "c"
+                                    },
+                                    "right": {
+                                      "input": "change"
+                                    }
+                                  },
+                                  {
+                                    "cmp": "eq",
+                                    "left": {
+                                      "field": "author",
+                                      "var": "c"
+                                    },
+                                    "right": {
+                                      "field": "operator",
+                                      "var": "s"
+                                    }
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  "in": "item"
+                }
+              ]
+            }
+          }
+        ],
+        "id": "APPROVED_OR_ATTESTED"
+      }
+    ]
+  },
+  "description": "The session for I-1 names k-ana as its signer, but the statement was signed by k-eve: the fact is ignored (step 2), so I-1 has no session.",
+  "environment": {
+    "complete": [
+      {
+        "asOf": "1767225600",
+        "kind": "approval",
+        "source": "system"
+      },
+      {
+        "asOf": "1767225600",
+        "kind": "change",
+        "source": "system"
+      },
+      {
+        "asOf": "1767225600",
+        "kind": "item",
+        "source": "system"
+      },
+      {
+        "asOf": "1767225600",
+        "kind": "sessionKey",
+        "source": "registry"
+      }
+    ],
+    "facts": [
+      {
+        "fields": {
+          "author": "ana",
+          "id": "CH-1"
+        },
+        "id": "f01-change",
+        "kind": "change",
+        "source": "system"
+      },
+      {
+        "fields": {
+          "change": "CH-1",
+          "class": "routine",
+          "id": "I-1"
+        },
+        "id": "f02-item",
+        "kind": "item",
+        "source": "system"
+      },
+      {
+        "fields": {
+          "change": "CH-1",
+          "class": "routine",
+          "id": "I-2"
+        },
+        "id": "f03-item",
+        "kind": "item",
+        "source": "system"
+      },
+      {
+        "fields": {
+          "at": "1766000000",
+          "configuration": "sha-256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "harness": "harness/1.0",
+          "item": "I-1",
+          "model": "model-a",
+          "operator": "ana",
+          "session": "S-1",
+          "signer": "k-ana"
+        },
+        "id": "f04-session",
+        "kind": "session",
+        "signer": "k-eve",
+        "source": "harness"
+      },
+      {
+        "fields": {
+          "at": "1766000000",
+          "configuration": "sha-256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "harness": "harness/1.0",
+          "item": "I-2",
+          "model": "model-a",
+          "operator": "ana",
+          "session": "S-1",
+          "signer": "k-ana"
+        },
+        "id": "f05-session",
+        "kind": "session",
+        "signer": "k-ana",
+        "source": "harness"
+      },
+      {
+        "fields": {
+          "custody": "1",
+          "harness": "harness",
+          "key": "k-ana",
+          "operator": "ana"
+        },
+        "id": "f06-sessionKey",
+        "kind": "sessionKey",
+        "source": "registry"
+      }
+    ],
+    "inputs": {
+      "change": "CH-1",
+      "cutoff": "1767225600"
+    }
+  },
+  "expected": {
+    "conflicts": [],
+    "decision": "UNDETERMINED",
+    "ignored": [
+      "f04-session"
+    ],
+    "requirements": [
+      {
+        "alternatives": [
+          {
+            "id": "APPROVED",
+            "value": "FALSE"
+          },
+          {
+            "id": "ATTESTED",
+            "value": "UNKNOWN"
+          }
+        ],
+        "id": "APPROVED_OR_ATTESTED",
+        "value": "UNKNOWN"
+      }
+    ]
+  }
+}
