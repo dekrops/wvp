@@ -84,9 +84,6 @@
       },
       "session": {
         "fields": {
-          "at": {
-            "type": "time"
-          },
           "configuration": {
             "type": "text"
           },
@@ -111,14 +108,18 @@
           }
         },
         "key": [
-          "item"
+          "item",
+          "signer"
         ],
         "signedBy": "model"
       },
       "sessionKey": {
         "fields": {
-          "custody": {
-            "type": "int"
+          "agentExcluded": {
+            "type": "bool"
+          },
+          "asOf": {
+            "type": "time"
           },
           "harness": {
             "type": "text"
@@ -128,6 +129,9 @@
           },
           "operator": {
             "type": "text"
+          },
+          "operatorExcluded": {
+            "type": "bool"
           }
         },
         "key": [
@@ -171,6 +175,35 @@
                       }
                     },
                     {
+                      "exists": "c",
+                      "in": "change",
+                      "where": {
+                        "and": [
+                          {
+                            "cmp": "eq",
+                            "left": {
+                              "field": "id",
+                              "var": "c"
+                            },
+                            "right": {
+                              "input": "change"
+                            }
+                          },
+                          {
+                            "cmp": "eq",
+                            "left": {
+                              "field": "author",
+                              "var": "c"
+                            },
+                            "right": {
+                              "field": "operator",
+                              "var": "s"
+                            }
+                          }
+                        ]
+                      }
+                    },
+                    {
                       "exists": "k",
                       "in": "sessionKey",
                       "where": {
@@ -198,16 +231,37 @@
                             }
                           },
                           {
-                            "cmp": "ge",
+                            "cmp": "eq",
                             "left": {
-                              "field": "custody",
+                              "field": "harness",
                               "var": "k"
                             },
                             "right": {
-                              "lit": "1",
+                              "field": "harness",
+                              "var": "s"
+                            }
+                          },
+                          {
+                            "cmp": "eq",
+                            "left": {
+                              "field": "agentExcluded",
+                              "var": "k"
+                            },
+                            "right": {
+                              "lit": true,
                               "of": {
-                                "type": "int"
+                                "type": "bool"
                               }
+                            }
+                          },
+                          {
+                            "cmp": "ge",
+                            "left": {
+                              "field": "asOf",
+                              "var": "k"
+                            },
+                            "right": {
+                              "input": "cutoff"
                             }
                           }
                         ]

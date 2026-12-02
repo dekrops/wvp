@@ -1,0 +1,199 @@
+{
+  "contract": {
+    "evaluation": {
+      "cutoff": "cutoff",
+      "semantics": "kleene-1"
+    },
+    "evidence": {
+      "conflicts": "unknown",
+      "sources": {
+        "approval": [
+          "system"
+        ],
+        "change": [
+          "system"
+        ],
+        "item": [
+          "system"
+        ],
+        "label": [
+          "system"
+        ]
+      }
+    },
+    "identity": {
+      "id": "refusals",
+      "version": "1"
+    },
+    "inputs": {
+      "change": {
+        "type": "text"
+      },
+      "cutoff": {
+        "type": "time"
+      }
+    },
+    "kinds": {
+      "approval": {
+        "fields": {
+          "approver": {
+            "type": "text"
+          },
+          "change": {
+            "type": "text"
+          },
+          "id": {
+            "type": "text"
+          }
+        },
+        "key": [
+          "id"
+        ]
+      },
+      "change": {
+        "fields": {
+          "author": {
+            "type": "text"
+          },
+          "id": {
+            "type": "text"
+          }
+        },
+        "key": [
+          "id"
+        ]
+      },
+      "item": {
+        "fields": {
+          "change": {
+            "type": "text"
+          },
+          "class": {
+            "type": "text"
+          },
+          "id": {
+            "type": "text"
+          }
+        },
+        "key": [
+          "id"
+        ]
+      },
+      "label": {
+        "assurance": "declared",
+        "fields": {
+          "agent": {
+            "type": "text"
+          },
+          "change": {
+            "type": "text"
+          },
+          "item": {
+            "type": "text"
+          }
+        },
+        "key": [
+          "item",
+          "agent"
+        ]
+      }
+    },
+    "language": "work-contract-2",
+    "policy": {},
+    "requires": [
+      {
+        "appliesWhen": {
+          "forall": "d",
+          "holds": {
+            "cmp": "ne",
+            "left": {
+              "field": "change",
+              "var": "d"
+            },
+            "right": {
+              "input": "change"
+            }
+          },
+          "in": "label"
+        },
+        "id": "R",
+        "predicate": {
+          "exists": "c",
+          "in": "change",
+          "where": {
+            "and": [
+              {
+                "cmp": "eq",
+                "left": {
+                  "field": "id",
+                  "var": "c"
+                },
+                "right": {
+                  "input": "change"
+                }
+              },
+              {
+                "exists": "a",
+                "in": "approval",
+                "where": {
+                  "and": [
+                    {
+                      "cmp": "eq",
+                      "left": {
+                        "field": "change",
+                        "var": "a"
+                      },
+                      "right": {
+                        "field": "id",
+                        "var": "c"
+                      }
+                    },
+                    {
+                      "cmp": "ne",
+                      "left": {
+                        "field": "approver",
+                        "var": "a"
+                      },
+                      "right": {
+                        "field": "author",
+                        "var": "c"
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "description": "With RFC 0012: a universal over a declared kind in appliesWhen. A declaration would make it FALSE and switch the requirement off (NOT_APPLICABLE).",
+  "environment": {
+    "complete": [
+      {
+        "asOf": "1767225600",
+        "kind": "change",
+        "source": "system"
+      }
+    ],
+    "facts": [
+      {
+        "fields": {
+          "author": "ana",
+          "id": "CH-1"
+        },
+        "id": "f01-change",
+        "kind": "change",
+        "source": "system"
+      }
+    ],
+    "inputs": {
+      "change": "CH-1",
+      "cutoff": "1767225600"
+    }
+  },
+  "expected": {
+    "refused": "CONTRACT_ILL_FORMED"
+  }
+}

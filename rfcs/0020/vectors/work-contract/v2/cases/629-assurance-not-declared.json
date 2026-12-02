@@ -120,7 +120,7 @@
       }
     ]
   },
-  "description": "assurance has one value, declared.",
+  "description": "assurance has one value, declared. A producer's other labels stay outside the contract.",
   "environment": {
     "complete": [
       {

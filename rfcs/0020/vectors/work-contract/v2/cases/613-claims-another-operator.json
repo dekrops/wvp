@@ -84,9 +84,6 @@
       },
       "session": {
         "fields": {
-          "at": {
-            "type": "time"
-          },
           "configuration": {
             "type": "text"
           },
@@ -111,14 +108,18 @@
           }
         },
         "key": [
-          "item"
+          "item",
+          "signer"
         ],
         "signedBy": "signer"
       },
       "sessionKey": {
         "fields": {
-          "custody": {
-            "type": "int"
+          "agentExcluded": {
+            "type": "bool"
+          },
+          "asOf": {
+            "type": "time"
           },
           "harness": {
             "type": "text"
@@ -128,6 +129,9 @@
           },
           "operator": {
             "type": "text"
+          },
+          "operatorExcluded": {
+            "type": "bool"
           }
         },
         "key": [
@@ -257,86 +261,6 @@
                               }
                             },
                             {
-                              "exists": "k",
-                              "in": "sessionKey",
-                              "where": {
-                                "and": [
-                                  {
-                                    "cmp": "eq",
-                                    "left": {
-                                      "field": "key",
-                                      "var": "k"
-                                    },
-                                    "right": {
-                                      "field": "signer",
-                                      "var": "s"
-                                    }
-                                  },
-                                  {
-                                    "cmp": "eq",
-                                    "left": {
-                                      "field": "operator",
-                                      "var": "k"
-                                    },
-                                    "right": {
-                                      "field": "operator",
-                                      "var": "s"
-                                    }
-                                  },
-                                  {
-                                    "cmp": "ge",
-                                    "left": {
-                                      "field": "custody",
-                                      "var": "k"
-                                    },
-                                    "right": {
-                                      "lit": "1",
-                                      "of": {
-                                        "type": "int"
-                                      }
-                                    }
-                                  }
-                                ]
-                              }
-                            }
-                          ]
-                        }
-                      }
-                    ]
-                  },
-                  "in": "item"
-                },
-                {
-                  "forall": "i",
-                  "holds": {
-                    "or": [
-                      {
-                        "cmp": "ne",
-                        "left": {
-                          "field": "change",
-                          "var": "i"
-                        },
-                        "right": {
-                          "input": "change"
-                        }
-                      },
-                      {
-                        "exists": "s",
-                        "in": "session",
-                        "where": {
-                          "and": [
-                            {
-                              "cmp": "eq",
-                              "left": {
-                                "field": "item",
-                                "var": "s"
-                              },
-                              "right": {
-                                "field": "id",
-                                "var": "i"
-                              }
-                            },
-                            {
                               "exists": "c",
                               "in": "change",
                               "where": {
@@ -364,6 +288,70 @@
                                   }
                                 ]
                               }
+                            },
+                            {
+                              "exists": "k",
+                              "in": "sessionKey",
+                              "where": {
+                                "and": [
+                                  {
+                                    "cmp": "eq",
+                                    "left": {
+                                      "field": "key",
+                                      "var": "k"
+                                    },
+                                    "right": {
+                                      "field": "signer",
+                                      "var": "s"
+                                    }
+                                  },
+                                  {
+                                    "cmp": "eq",
+                                    "left": {
+                                      "field": "operator",
+                                      "var": "k"
+                                    },
+                                    "right": {
+                                      "field": "operator",
+                                      "var": "s"
+                                    }
+                                  },
+                                  {
+                                    "cmp": "eq",
+                                    "left": {
+                                      "field": "harness",
+                                      "var": "k"
+                                    },
+                                    "right": {
+                                      "field": "harness",
+                                      "var": "s"
+                                    }
+                                  },
+                                  {
+                                    "cmp": "eq",
+                                    "left": {
+                                      "field": "agentExcluded",
+                                      "var": "k"
+                                    },
+                                    "right": {
+                                      "lit": true,
+                                      "of": {
+                                        "type": "bool"
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "cmp": "ge",
+                                    "left": {
+                                      "field": "asOf",
+                                      "var": "k"
+                                    },
+                                    "right": {
+                                      "input": "cutoff"
+                                    }
+                                  }
+                                ]
+                              }
                             }
                           ]
                         }
@@ -380,7 +368,7 @@
       }
     ]
   },
-  "description": "Eve's key signs sessions that claim Ana as operator. The registry ties k-eve to Eve, so no session counts.",
+  "description": "Eve's key signs sessions that name Ana as their operator. The binding ties Eve's key to Eve, so no session counts.",
   "environment": {
     "complete": [
       {
@@ -436,42 +424,42 @@
       },
       {
         "fields": {
-          "at": "1766000000",
           "configuration": "sha-256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-          "harness": "harness/1.0",
+          "harness": "harness",
           "item": "I-1",
           "model": "model-a",
           "operator": "ana",
           "session": "S-1",
-          "signer": "k-eve"
+          "signer": "sha-256:8cef065b7af83669150b7d32704d3d3e75c3e9aee0d4f6740544c68e81b377aa"
         },
         "id": "f04-session",
         "kind": "session",
-        "signer": "k-eve",
+        "signer": "sha-256:8cef065b7af83669150b7d32704d3d3e75c3e9aee0d4f6740544c68e81b377aa",
         "source": "harness"
       },
       {
         "fields": {
-          "at": "1766000000",
           "configuration": "sha-256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-          "harness": "harness/1.0",
+          "harness": "harness",
           "item": "I-2",
           "model": "model-a",
           "operator": "ana",
           "session": "S-1",
-          "signer": "k-eve"
+          "signer": "sha-256:8cef065b7af83669150b7d32704d3d3e75c3e9aee0d4f6740544c68e81b377aa"
         },
         "id": "f05-session",
         "kind": "session",
-        "signer": "k-eve",
+        "signer": "sha-256:8cef065b7af83669150b7d32704d3d3e75c3e9aee0d4f6740544c68e81b377aa",
         "source": "harness"
       },
       {
         "fields": {
-          "custody": "1",
+          "agentExcluded": true,
+          "asOf": "1767225600",
           "harness": "harness",
-          "key": "k-eve",
-          "operator": "eve"
+          "key": "sha-256:8cef065b7af83669150b7d32704d3d3e75c3e9aee0d4f6740544c68e81b377aa",
+          "operator": "eve",
+          "operatorExcluded": false
         },
         "id": "f06-sessionKey",
         "kind": "sessionKey",
