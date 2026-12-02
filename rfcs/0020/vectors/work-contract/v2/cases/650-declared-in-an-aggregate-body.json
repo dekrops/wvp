@@ -1,0 +1,220 @@
+{
+  "contract": {
+    "evaluation": {
+      "cutoff": "cutoff",
+      "semantics": "kleene-1"
+    },
+    "evidence": {
+      "conflicts": "unknown",
+      "sources": {
+        "approval": [
+          "system"
+        ],
+        "change": [
+          "system"
+        ],
+        "item": [
+          "system"
+        ],
+        "label": [
+          "system"
+        ]
+      }
+    },
+    "identity": {
+      "id": "refusals",
+      "version": "1"
+    },
+    "inputs": {
+      "change": {
+        "type": "text"
+      },
+      "cutoff": {
+        "type": "time"
+      }
+    },
+    "kinds": {
+      "approval": {
+        "fields": {
+          "approver": {
+            "type": "text"
+          },
+          "change": {
+            "type": "text"
+          },
+          "id": {
+            "type": "text"
+          }
+        },
+        "key": [
+          "id"
+        ]
+      },
+      "change": {
+        "fields": {
+          "author": {
+            "type": "text"
+          },
+          "id": {
+            "type": "text"
+          }
+        },
+        "key": [
+          "id"
+        ]
+      },
+      "item": {
+        "fields": {
+          "change": {
+            "type": "text"
+          },
+          "class": {
+            "type": "text"
+          },
+          "id": {
+            "type": "text"
+          }
+        },
+        "key": [
+          "id"
+        ]
+      },
+      "label": {
+        "assurance": "declared",
+        "fields": {
+          "agent": {
+            "type": "text"
+          },
+          "change": {
+            "type": "text"
+          },
+          "item": {
+            "type": "text"
+          }
+        },
+        "key": [
+          "item",
+          "agent"
+        ]
+      }
+    },
+    "language": "work-contract-2",
+    "policy": {},
+    "requires": [
+      {
+        "alternatives": [
+          {
+            "id": "APPROVED",
+            "predicate": {
+              "exists": "c",
+              "in": "change",
+              "where": {
+                "and": [
+                  {
+                    "cmp": "eq",
+                    "left": {
+                      "field": "id",
+                      "var": "c"
+                    },
+                    "right": {
+                      "input": "change"
+                    }
+                  },
+                  {
+                    "exists": "a",
+                    "in": "approval",
+                    "where": {
+                      "and": [
+                        {
+                          "cmp": "eq",
+                          "left": {
+                            "field": "change",
+                            "var": "a"
+                          },
+                          "right": {
+                            "field": "id",
+                            "var": "c"
+                          }
+                        },
+                        {
+                          "cmp": "ne",
+                          "left": {
+                            "field": "approver",
+                            "var": "a"
+                          },
+                          "right": {
+                            "field": "author",
+                            "var": "c"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "FEW_UNLABELLED",
+            "predicate": {
+              "aggregate": "count",
+              "cmp": "le",
+              "in": "item",
+              "of": "i",
+              "than": {
+                "lit": "0",
+                "of": {
+                  "type": "int"
+                }
+              },
+              "where": {
+                "forall": "l",
+                "holds": {
+                  "cmp": "ne",
+                  "left": {
+                    "field": "item",
+                    "var": "l"
+                  },
+                  "right": {
+                    "field": "id",
+                    "var": "i"
+                  }
+                },
+                "in": "label"
+              }
+            }
+          }
+        ],
+        "id": "R"
+      }
+    ]
+  },
+  "description": "A universal over a declared kind inside a count's body: each label makes the body FALSE for one more item, the count drops, and `le 0` can turn TRUE.",
+  "environment": {
+    "complete": [
+      {
+        "asOf": "1767225600",
+        "kind": "change",
+        "source": "system"
+      }
+    ],
+    "facts": [
+      {
+        "fields": {
+          "author": "ana",
+          "id": "CH-1"
+        },
+        "id": "f01-change",
+        "kind": "change",
+        "source": "system"
+      }
+    ],
+    "inputs": {
+      "change": "CH-1",
+      "cutoff": "1767225600"
+    }
+  },
+  "expected": {
+    "refused": "CONTRACT_ILL_FORMED"
+  }
+}

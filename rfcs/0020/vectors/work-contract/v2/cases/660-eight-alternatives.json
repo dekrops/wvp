@@ -1,0 +1,564 @@
+{
+  "contract": {
+    "evaluation": {
+      "cutoff": "cutoff",
+      "semantics": "kleene-1"
+    },
+    "evidence": {
+      "conflicts": "unknown",
+      "sources": {
+        "approval": [
+          "system"
+        ],
+        "change": [
+          "system"
+        ]
+      }
+    },
+    "identity": {
+      "id": "eight-alternatives",
+      "version": "1"
+    },
+    "inputs": {
+      "change": {
+        "type": "text"
+      },
+      "cutoff": {
+        "type": "time"
+      }
+    },
+    "kinds": {
+      "approval": {
+        "fields": {
+          "approver": {
+            "type": "text"
+          },
+          "change": {
+            "type": "text"
+          },
+          "id": {
+            "type": "text"
+          }
+        },
+        "key": [
+          "id"
+        ]
+      },
+      "change": {
+        "fields": {
+          "author": {
+            "type": "text"
+          },
+          "id": {
+            "type": "text"
+          }
+        },
+        "key": [
+          "id"
+        ]
+      }
+    },
+    "language": "work-contract-2",
+    "policy": {},
+    "requires": [
+      {
+        "alternatives": [
+          {
+            "id": "A1",
+            "predicate": {
+              "exists": "c",
+              "in": "change",
+              "where": {
+                "and": [
+                  {
+                    "cmp": "eq",
+                    "left": {
+                      "field": "id",
+                      "var": "c"
+                    },
+                    "right": {
+                      "input": "change"
+                    }
+                  },
+                  {
+                    "exists": "a",
+                    "in": "approval",
+                    "where": {
+                      "and": [
+                        {
+                          "cmp": "eq",
+                          "left": {
+                            "field": "change",
+                            "var": "a"
+                          },
+                          "right": {
+                            "field": "id",
+                            "var": "c"
+                          }
+                        },
+                        {
+                          "cmp": "ne",
+                          "left": {
+                            "field": "approver",
+                            "var": "a"
+                          },
+                          "right": {
+                            "field": "author",
+                            "var": "c"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "A2",
+            "predicate": {
+              "exists": "c",
+              "in": "change",
+              "where": {
+                "and": [
+                  {
+                    "cmp": "eq",
+                    "left": {
+                      "field": "id",
+                      "var": "c"
+                    },
+                    "right": {
+                      "input": "change"
+                    }
+                  },
+                  {
+                    "exists": "a",
+                    "in": "approval",
+                    "where": {
+                      "and": [
+                        {
+                          "cmp": "eq",
+                          "left": {
+                            "field": "change",
+                            "var": "a"
+                          },
+                          "right": {
+                            "field": "id",
+                            "var": "c"
+                          }
+                        },
+                        {
+                          "cmp": "ne",
+                          "left": {
+                            "field": "approver",
+                            "var": "a"
+                          },
+                          "right": {
+                            "field": "author",
+                            "var": "c"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "A3",
+            "predicate": {
+              "exists": "c",
+              "in": "change",
+              "where": {
+                "and": [
+                  {
+                    "cmp": "eq",
+                    "left": {
+                      "field": "id",
+                      "var": "c"
+                    },
+                    "right": {
+                      "input": "change"
+                    }
+                  },
+                  {
+                    "exists": "a",
+                    "in": "approval",
+                    "where": {
+                      "and": [
+                        {
+                          "cmp": "eq",
+                          "left": {
+                            "field": "change",
+                            "var": "a"
+                          },
+                          "right": {
+                            "field": "id",
+                            "var": "c"
+                          }
+                        },
+                        {
+                          "cmp": "ne",
+                          "left": {
+                            "field": "approver",
+                            "var": "a"
+                          },
+                          "right": {
+                            "field": "author",
+                            "var": "c"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "A4",
+            "predicate": {
+              "exists": "c",
+              "in": "change",
+              "where": {
+                "and": [
+                  {
+                    "cmp": "eq",
+                    "left": {
+                      "field": "id",
+                      "var": "c"
+                    },
+                    "right": {
+                      "input": "change"
+                    }
+                  },
+                  {
+                    "exists": "a",
+                    "in": "approval",
+                    "where": {
+                      "and": [
+                        {
+                          "cmp": "eq",
+                          "left": {
+                            "field": "change",
+                            "var": "a"
+                          },
+                          "right": {
+                            "field": "id",
+                            "var": "c"
+                          }
+                        },
+                        {
+                          "cmp": "ne",
+                          "left": {
+                            "field": "approver",
+                            "var": "a"
+                          },
+                          "right": {
+                            "field": "author",
+                            "var": "c"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "A5",
+            "predicate": {
+              "exists": "c",
+              "in": "change",
+              "where": {
+                "and": [
+                  {
+                    "cmp": "eq",
+                    "left": {
+                      "field": "id",
+                      "var": "c"
+                    },
+                    "right": {
+                      "input": "change"
+                    }
+                  },
+                  {
+                    "exists": "a",
+                    "in": "approval",
+                    "where": {
+                      "and": [
+                        {
+                          "cmp": "eq",
+                          "left": {
+                            "field": "change",
+                            "var": "a"
+                          },
+                          "right": {
+                            "field": "id",
+                            "var": "c"
+                          }
+                        },
+                        {
+                          "cmp": "ne",
+                          "left": {
+                            "field": "approver",
+                            "var": "a"
+                          },
+                          "right": {
+                            "field": "author",
+                            "var": "c"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "A6",
+            "predicate": {
+              "exists": "c",
+              "in": "change",
+              "where": {
+                "and": [
+                  {
+                    "cmp": "eq",
+                    "left": {
+                      "field": "id",
+                      "var": "c"
+                    },
+                    "right": {
+                      "input": "change"
+                    }
+                  },
+                  {
+                    "exists": "a",
+                    "in": "approval",
+                    "where": {
+                      "and": [
+                        {
+                          "cmp": "eq",
+                          "left": {
+                            "field": "change",
+                            "var": "a"
+                          },
+                          "right": {
+                            "field": "id",
+                            "var": "c"
+                          }
+                        },
+                        {
+                          "cmp": "ne",
+                          "left": {
+                            "field": "approver",
+                            "var": "a"
+                          },
+                          "right": {
+                            "field": "author",
+                            "var": "c"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "A7",
+            "predicate": {
+              "exists": "c",
+              "in": "change",
+              "where": {
+                "and": [
+                  {
+                    "cmp": "eq",
+                    "left": {
+                      "field": "id",
+                      "var": "c"
+                    },
+                    "right": {
+                      "input": "change"
+                    }
+                  },
+                  {
+                    "exists": "a",
+                    "in": "approval",
+                    "where": {
+                      "and": [
+                        {
+                          "cmp": "eq",
+                          "left": {
+                            "field": "change",
+                            "var": "a"
+                          },
+                          "right": {
+                            "field": "id",
+                            "var": "c"
+                          }
+                        },
+                        {
+                          "cmp": "ne",
+                          "left": {
+                            "field": "approver",
+                            "var": "a"
+                          },
+                          "right": {
+                            "field": "author",
+                            "var": "c"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "A8",
+            "predicate": {
+              "exists": "c",
+              "in": "change",
+              "where": {
+                "and": [
+                  {
+                    "cmp": "eq",
+                    "left": {
+                      "field": "id",
+                      "var": "c"
+                    },
+                    "right": {
+                      "input": "change"
+                    }
+                  },
+                  {
+                    "exists": "a",
+                    "in": "approval",
+                    "where": {
+                      "and": [
+                        {
+                          "cmp": "eq",
+                          "left": {
+                            "field": "change",
+                            "var": "a"
+                          },
+                          "right": {
+                            "field": "id",
+                            "var": "c"
+                          }
+                        },
+                        {
+                          "cmp": "ne",
+                          "left": {
+                            "field": "approver",
+                            "var": "a"
+                          },
+                          "right": {
+                            "field": "author",
+                            "var": "c"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "id": "EIGHT"
+      }
+    ]
+  },
+  "description": "Eight alternatives, the most there may be: each TRUE, so the requirement is.",
+  "environment": {
+    "complete": [
+      {
+        "asOf": "1767225600",
+        "kind": "approval",
+        "source": "system"
+      },
+      {
+        "asOf": "1767225600",
+        "kind": "change",
+        "source": "system"
+      }
+    ],
+    "facts": [
+      {
+        "fields": {
+          "author": "ana",
+          "id": "CH-1"
+        },
+        "id": "f01-change",
+        "kind": "change",
+        "source": "system"
+      },
+      {
+        "fields": {
+          "approver": "ben",
+          "change": "CH-1",
+          "id": "AP-2"
+        },
+        "id": "f02-approval",
+        "kind": "approval",
+        "source": "system"
+      }
+    ],
+    "inputs": {
+      "change": "CH-1",
+      "cutoff": "1767225600"
+    }
+  },
+  "expected": {
+    "conflicts": [],
+    "decision": "SUPPORTED",
+    "ignored": [],
+    "requirements": [
+      {
+        "alternatives": [
+          {
+            "id": "A1",
+            "value": "TRUE"
+          },
+          {
+            "id": "A2",
+            "value": "TRUE"
+          },
+          {
+            "id": "A3",
+            "value": "TRUE"
+          },
+          {
+            "id": "A4",
+            "value": "TRUE"
+          },
+          {
+            "id": "A5",
+            "value": "TRUE"
+          },
+          {
+            "id": "A6",
+            "value": "TRUE"
+          },
+          {
+            "id": "A7",
+            "value": "TRUE"
+          },
+          {
+            "id": "A8",
+            "value": "TRUE"
+          }
+        ],
+        "id": "EIGHT",
+        "value": "TRUE"
+      }
+    ]
+  }
+}

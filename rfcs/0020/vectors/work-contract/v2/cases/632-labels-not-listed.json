@@ -1,0 +1,290 @@
+{
+  "contract": {
+    "evaluation": {
+      "cutoff": "cutoff",
+      "semantics": "kleene-1"
+    },
+    "evidence": {
+      "conflicts": "unknown",
+      "sources": {
+        "approval": [
+          "system"
+        ],
+        "change": [
+          "system"
+        ],
+        "item": [
+          "system"
+        ],
+        "label": [
+          "system"
+        ]
+      }
+    },
+    "identity": {
+      "id": "approval-or-undeclared",
+      "version": "1"
+    },
+    "inputs": {
+      "change": {
+        "type": "text"
+      },
+      "cutoff": {
+        "type": "time"
+      }
+    },
+    "kinds": {
+      "approval": {
+        "fields": {
+          "approver": {
+            "type": "text"
+          },
+          "change": {
+            "type": "text"
+          },
+          "id": {
+            "type": "text"
+          }
+        },
+        "key": [
+          "id"
+        ]
+      },
+      "change": {
+        "fields": {
+          "author": {
+            "type": "text"
+          },
+          "id": {
+            "type": "text"
+          }
+        },
+        "key": [
+          "id"
+        ]
+      },
+      "item": {
+        "fields": {
+          "change": {
+            "type": "text"
+          },
+          "class": {
+            "type": "text"
+          },
+          "id": {
+            "type": "text"
+          }
+        },
+        "key": [
+          "id"
+        ]
+      },
+      "label": {
+        "assurance": "declared",
+        "fields": {
+          "agent": {
+            "type": "text"
+          },
+          "change": {
+            "type": "text"
+          },
+          "item": {
+            "type": "text"
+          }
+        },
+        "key": [
+          "item",
+          "agent"
+        ]
+      }
+    },
+    "language": "work-contract-2",
+    "policy": {},
+    "requires": [
+      {
+        "alternatives": [
+          {
+            "id": "APPROVED",
+            "predicate": {
+              "exists": "c",
+              "in": "change",
+              "where": {
+                "and": [
+                  {
+                    "cmp": "eq",
+                    "left": {
+                      "field": "id",
+                      "var": "c"
+                    },
+                    "right": {
+                      "input": "change"
+                    }
+                  },
+                  {
+                    "exists": "a",
+                    "in": "approval",
+                    "where": {
+                      "and": [
+                        {
+                          "cmp": "eq",
+                          "left": {
+                            "field": "change",
+                            "var": "a"
+                          },
+                          "right": {
+                            "field": "id",
+                            "var": "c"
+                          }
+                        },
+                        {
+                          "cmp": "ne",
+                          "left": {
+                            "field": "approver",
+                            "var": "a"
+                          },
+                          "right": {
+                            "field": "author",
+                            "var": "c"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "UNDECLARED_ROUTINE",
+            "predicate": {
+              "and": [
+                {
+                  "forall": "i",
+                  "holds": {
+                    "or": [
+                      {
+                        "cmp": "ne",
+                        "left": {
+                          "field": "change",
+                          "var": "i"
+                        },
+                        "right": {
+                          "input": "change"
+                        }
+                      },
+                      {
+                        "cmp": "eq",
+                        "left": {
+                          "field": "class",
+                          "var": "i"
+                        },
+                        "right": {
+                          "lit": "routine",
+                          "of": {
+                            "type": "text"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "in": "item"
+                },
+                {
+                  "forall": "d",
+                  "holds": {
+                    "cmp": "ne",
+                    "left": {
+                      "field": "change",
+                      "var": "d"
+                    },
+                    "right": {
+                      "input": "change"
+                    }
+                  },
+                  "in": "label"
+                }
+              ]
+            }
+          }
+        ],
+        "id": "APPROVED_OR_UNDECLARED"
+      }
+    ]
+  },
+  "description": "No label seen, but labels aren't listed complete: leaving one out can't be told from there being none, so UNKNOWN.",
+  "environment": {
+    "complete": [
+      {
+        "asOf": "1767225600",
+        "kind": "approval",
+        "source": "system"
+      },
+      {
+        "asOf": "1767225600",
+        "kind": "change",
+        "source": "system"
+      },
+      {
+        "asOf": "1767225600",
+        "kind": "item",
+        "source": "system"
+      }
+    ],
+    "facts": [
+      {
+        "fields": {
+          "author": "ana",
+          "id": "CH-1"
+        },
+        "id": "f01-change",
+        "kind": "change",
+        "source": "system"
+      },
+      {
+        "fields": {
+          "change": "CH-1",
+          "class": "routine",
+          "id": "I-1"
+        },
+        "id": "f02-item",
+        "kind": "item",
+        "source": "system"
+      },
+      {
+        "fields": {
+          "change": "CH-1",
+          "class": "routine",
+          "id": "I-2"
+        },
+        "id": "f03-item",
+        "kind": "item",
+        "source": "system"
+      }
+    ],
+    "inputs": {
+      "change": "CH-1",
+      "cutoff": "1767225600"
+    }
+  },
+  "expected": {
+    "conflicts": [],
+    "decision": "UNDETERMINED",
+    "ignored": [],
+    "requirements": [
+      {
+        "alternatives": [
+          {
+            "id": "APPROVED",
+            "value": "FALSE"
+          },
+          {
+            "id": "UNDECLARED_ROUTINE",
+            "value": "UNKNOWN"
+          }
+        ],
+        "id": "APPROVED_OR_UNDECLARED",
+        "value": "UNKNOWN"
+      }
+    ]
+  }
+}
