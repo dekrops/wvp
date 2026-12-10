@@ -144,7 +144,7 @@ jobs:
       # Models that accompany an RFC are proposals, checked the same way.
       - name: Models of proposed changes
         run: |
-          for check in rfcs/*/formal/check.sh; do
+          for check in rfcs/*/formal/check.sh rfcs/*/full/check.sh; do
             [ -f "$check" ] && bash "$check"
           done
       - run: >
