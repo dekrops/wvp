@@ -13,7 +13,7 @@ RFC 0008 gives `count` and `sum` a value only over a closed kind with every body
 - an aggregate is evaluated as the **interval** of values it can still take, and a comparison is decided when the whole interval is on one side of it;
 - a numeric field may declare a `minimum`. With a minimum of at least 0 ("non-negative" is `minimum` 0), a kind nobody declared complete still has a lower bound.
 
-Where RFC 0008 has a value, the interval is that value, so nothing it decides changes. Everything `kleene-2` decides is what any settled extension of the evidence would decide. RFC 0008's open question 1 (lower-bound counts over open kinds) is answered as a special case.
+Where RFC 0008 has a value, the interval is that value, so nothing it decides changes. Everything `kleene-2` decides is what any settled extension of the evidence would decide. RFC 0008 leaves a lower bound over an open kind to a separate RFC (its case 243); this answers it as a special case.
 
 ## Motivation
 
@@ -39,7 +39,7 @@ Every one of the 254 is one of two patterns:
 
 These are not edge cases. "The bank statement is closed but the reversal feed lags" and "we haven't got the full payment run yet but already see too much" are the normal states of an AP process. A verifier that says `UNDETERMINED` in them is right, but not useful, and the contract author can't fix it in RFC 0008's language.
 
-The same gap appears for approvals. "At least two approvers" over an approval listing nobody declared complete is settled by two witnesses (RFC 0008, open question 1).
+The same gap appears for approvals. "At least two approvers" over an approval listing nobody declared complete is settled by two witnesses (formerly RFC 0008's open question 1; its case 243 leaves it to a separate RFC).
 
 ## What changes
 
@@ -74,7 +74,7 @@ A `than` without a value makes the comparison unknown, as now.
 
 ## Outcomes that change
 
-- **Under `kleene-1`: none.** Language 2 with `kleene-1`, and its proposed vectors, are untouched.
+- **Under `kleene-1`: none.** Language 2 with `kleene-1`, and its vectors, are untouched.
 - **Under `kleene-2`, compared with `kleene-1` on the same contract and environment:**
   - every TRUE and FALSE stays the same (`cmp_agrees`, `contains_settled`);
   - some unknowns become TRUE or FALSE, exactly where the interval lies on one side;
@@ -96,7 +96,7 @@ A `than` without a value makes the comparison unknown, as now.
 - **Every Language 2 case, restated under `kleene-2`, with its expectation.**
   - A case is unchanged unless the interval decides it.
   - The cases that change are listed with the reason: an aggregate over a closed kind with an unknown body whose sign split decides; an open kind whose field declares a `minimum` of at least 0.
-  - RFC 0008's proposed vectors declare no `minimum`, so open-kind cases 224, 231, 243 and 249 stay unknown.
+  - RFC 0008's vectors declare no `minimum`, so open-kind cases 224, 231, 243 and 249 stay unknown.
 - **New cases:**
   - an open sum with `minimum` 0 exceeding the bound (FALSE), and the same with `minimum` 1;
   - an open sum with no `minimum`, and with a negative one (unknown);
@@ -139,12 +139,19 @@ This changes what a verified result may be relied on for, so it needs security r
 | `cmp_stable` | A TRUE or FALSE interval comparison stays so along more evidence |
 | examples | The two F007 patterns of the Motivation, decided (with `minimum` 0, and with `minimum` 1); the open kind with no `minimum` and with a negative one, unknown |
 
-**Not proved:**
-- the integration into RFC 0008's full model (`Pred.eval`, scopes, `Settled`, reordering), meaning `eval_monotone` and `definite_decision_is_stable` restated for `kleene-2`;
-- `distinct`'s interval;
-- typing and range.
+**The full model.** `0009/full` places `kleene-2` in RFC 0008's model (`rfcs/0008/formal`): `Pred.eval`'s requirements, nested quantifiers and scopes, `Settled` environments and their reordering, and `distinct`. A field's `minimum` is contract data (`Minimums`), and a settled extension's records conform to it (`Settled2`). `check.sh` audits 52 theorems: no `sorry`, only `propext`, `Classical.choice` and `Quot.sound`.
 
-These are needed before this RFC asks for Review. The model's `Refines` keeps records in order; RFC 0008's `value_perm` argument should carry over, but that isn't done.
+| Theorem | Statement |
+| --- | --- |
+| `decides_as_kleene_1` | Every requirement `kleene-1` decides, `kleene-2` decides the same way: it only turns some `unknown`s into `TRUE` or `FALSE` |
+| `bounds_of_value` | Where RFC 0008's aggregate has a value, lo = hi = that value, for `count`, `sum` and `distinct` |
+| `bounds_nonempty` | lo ≤ hi, for every aggregate |
+| `lower_kept`, `upper_kept` | Along a settled, conforming extension, lo never falls and hi never rises, for `count`, `sum` and `distinct`, whatever order the records are listed in |
+| `cmpI_kept`, `cmpI_point` | An interval comparison that is `TRUE` or `FALSE` stays so as the interval narrows; on a single value it is RFC 0008's comparison |
+| `eval_monotone`, `definite_decision_is_stable` | RFC 0008's stability, for `kleene-2`: a `TRUE` or `FALSE` requirement, and a `SUPPORTED` or `CONTRADICTED` decision, stays so |
+| examples | Paid in full over open payments: `TRUE` with `minimum` 0, `unknown` under `kleene-1`, with no minimum and with a negative one. Two posted payments with `count`, and two approvers with `distinct`: decided under `kleene-2`, `unknown` under `kleene-1` |
+
+**Not proved:** typing and range, as in RFC 0008.
 
 **Tested:** the Python model agrees with F007's evaluator on 2,048 of 2,048 observations. No implementation exists yet.
 
@@ -152,8 +159,8 @@ These are needed before this RFC asks for Review. The model's `Refines` keeps re
 
 - **Write the asymmetry into each contract.** For `pass`, ignore reversals: `sum(all settlements) ≤ bound`. It recovers some `pass` cases, but not those where a seen reversal matters, and no `fail` case: the sum over an open kind has no value. Each contract would also have to get it right.
 - **Polarity only, as first proposed on #47:** a lower bound, used where its position in the comparison makes a lower bound sufficient. The interval gives the same verdicts where a lower bound suffices, and also covers upper bounds from closed kinds with unknown bodies, and `count`, without a separate polarity analysis of the predicate.
-- **Lower-bound `count` only** (RFC 0008, open question 1). It solves four eyes, but not sums, and makes `count` mean two things depending on the comparison. Here `count` keeps one meaning (a number), and the comparison decides what it can.
-- **Fold this into RFC 0008 before it's accepted.** Language 2 would then have one semantics from the start. But RFC 0008 is in Review, and this is a change of substance (RFC 0001, section 5, rule 2): its review period would restart, and its arithmetic, which F007 and the product need now, would wait. Decided in review: kept separate (see Changed in review).
+- **Lower-bound `count` only** (formerly RFC 0008's open question 1). It solves four eyes, but not sums, and makes `count` mean two things depending on the comparison. Here `count` keeps one meaning (a number), and the comparison decides what it can.
+- **Fold this into RFC 0008 before it's accepted.** Language 2 would then have one semantics from the start. But RFC 0008 was in Review, and this is a change of substance (RFC 0001, section 5, rule 2): its review period would restart, and its arithmetic, which F007 and the product need now, would wait. Decided in review: kept separate (see Changed in review). RFC 0008 has since been accepted (2026-11-24) without it.
 - **Unknown-as-zero for missing records.** It's unsound: that is exactly F007's planted weakness C-W6 (the verifier reads absence as "none").
 
 ## Open questions
@@ -172,4 +179,4 @@ Not yet decided.
 
 ## Implementation
 
-Not yet implemented. The model is in `0009/formal`. The F007 cross-check that motivates it is to be published with the study in shadowplay.
+Not yet implemented. The models are in `0009/formal` (one aggregate) and `0009/full` (RFC 0008's full model). The F007 cross-check that motivates it is to be published with the study in shadowplay.

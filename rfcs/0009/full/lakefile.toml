@@ -1,0 +1,17 @@
+name = "wcl2k2"
+version = "0.1.0"
+defaultTargets = ["WCL2K2"]
+
+[leanOptions]
+warningAsError = true
+
+[[require]]
+name = "verified"
+path = "../../../formal/lean"
+
+[[require]]
+name = "wcl2"
+path = "../../0008/formal"
+
+[[lean_lib]]
+name = "WCL2K2"
